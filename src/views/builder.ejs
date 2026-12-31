@@ -2,6 +2,14 @@
 <h1>Xây dựng cấu hình PC</h1>
 <p class="lead">Chọn linh kiện, hệ thống kiểm tra tương thích và tính tổng tiền ngay.</p>
 <noscript><p class="bad">Hãy bật JavaScript để dùng công cụ.</p></noscript>
+<section class="advisor" aria-labelledby="gameTitle">
+  <h2 id="gameTitle">Bạn muốn chơi game gì?</h2>
+  <form id="gameForm">
+    <input name="game" autocomplete="off" maxlength="80" placeholder="Ví dụ: Cyberpunk 2077…" aria-label="Tên game" required>
+    <button class="btn primary">Gợi ý cấu hình</button>
+  </form>
+  <div id="gameResult" aria-live="polite"></div>
+</section>
 <div class="layout">
   <ul class="slots" id="slots"></ul>
   <aside class="summary">
@@ -42,4 +50,5 @@
 </dialog>
 <script type="application/json" id="data"><%- JSON.stringify({ categories, components }).replace(/</g, "\\u003c") %></script>
 <script src="/js/builder.js"></script>
+<script src="/js/game.js"></script>
 <%- include("partials/foot") %>
