@@ -1,0 +1,12 @@
+{
+  "name": "pc-builder",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": { "ejs": "^5.0.0", "express": "^5.2.0" }
+}

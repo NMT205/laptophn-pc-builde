@@ -1,0 +1,22 @@
+<%- include("../partials/head", { title: "Quản trị" }) %>
+<h1>Quản trị</h1>
+<p><a class="btn primary" href="/admin/components/new">Thêm linh kiện</a></p>
+<h2>Linh kiện</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Loại</th><th>Tên</th><th>Giá</th><th>Ưu tiên</th><th>Thao tác</th></tr></thead>
+  <tbody>
+  <% components.forEach(c => { %>
+    <tr><td><%= categories[c.category] %></td><td><%= c.brand %> <%= c.name %></td><td class="num"><%= vnd(c.price) %></td><td><%= c.promo ? "Có" : "" %></td>
+    <td class="row-actions"><a class="btn" href="/admin/components/<%= c.id %>/edit">Sửa</a>
+    <form method="post" action="/admin/components/<%= c.id %>/delete" onsubmit="return confirm('Xóa linh kiện này?')"><button class="btn">Xóa</button></form></td></tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<h2>Yêu cầu báo giá</h2>
+<% if (!quotes.length) { %><p class="muted">Chưa có yêu cầu nào.</p><% } else { %>
+<div class="scroll"><table>
+  <thead><tr><th>Khách</th><th>Điện thoại</th><th>Linh kiện</th><th>Tổng</th></tr></thead>
+  <tbody><% quotes.forEach(q => { %><tr><td><%= q.customer %></td><td><%= q.phone %></td><td><%= q.items.join(", ") %></td><td class="num"><%= vnd(q.total) %></td></tr><% }) %></tbody>
+</table></div>
+<% } %>
+<%- include("../partials/foot") %>

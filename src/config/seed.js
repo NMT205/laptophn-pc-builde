@@ -1,0 +1,26 @@
+// Dữ liệu mẫu: thay bằng dữ liệu thật của cửa hàng
+const P = (category, brand, name, price, specs = {}) => ({ category, brand, name, price, specs });
+module.exports = [
+  P("cpu", "Intel", "Core i3-12100F", 2200000, { socket: "LGA1700", watt: 60, tier: 1 }),
+  P("cpu", "Intel", "Core i5-12400F", 3200000, { socket: "LGA1700", watt: 65, tier: 2 }),
+  P("cpu", "AMD", "Ryzen 5 7600", 4900000, { socket: "AM5", watt: 65, tier: 3 }),
+  P("main", "ASUS", "Prime H610M-K D4", 1900000, { socket: "LGA1700", ramType: "DDR4", form: "mATX" }),
+  P("main", "MSI", "B760M Gaming Plus WiFi DDR5", 3600000, { socket: "LGA1700", ramType: "DDR5", form: "mATX" }),
+  P("main", "Gigabyte", "B650 Eagle AX", 4500000, { socket: "AM5", ramType: "DDR5", form: "ATX" }),
+  P("ram", "Kingston", "Fury 8GB DDR4 3200", 900000, { ramType: "DDR4", gb: 8 }),
+  P("ram", "Kingston", "Fury 16GB DDR4 3200", 1600000, { ramType: "DDR4", gb: 16 }),
+  P("ram", "Corsair", "Vengeance 32GB DDR5 6000", 3900000, { ramType: "DDR5", gb: 32 }),
+  P("vga", "ASUS", "Dual RTX 3050 6GB", 4900000, { watt: 70, tier: 1 }),
+  P("vga", "MSI", "RTX 4060 Ventus 8GB", 8200000, { watt: 115, tier: 2 }),
+  P("vga", "Gigabyte", "RTX 4070 Super 12GB", 17500000, { watt: 220, tier: 3 }),
+  P("ssd", "Kingston", "NV2 500GB NVMe", 1100000, { gb: 500 }),
+  P("ssd", "Samsung", "980 1TB NVMe", 2100000, { gb: 1000 }),
+  P("psu", "Cooler Master", "MWE 450W", 950000, { power: 450 }),
+  P("psu", "Corsair", "CV650 650W", 1350000, { power: 650 }),
+  P("cooler", "Deepcool", "AG400", 550000),
+  P("cooler", "Thermalright", "Peerless Assassin 120", 850000),
+  P("case", "Xigmatek", "Aqua M", 700000, { fits: "mATX" }),
+  P("case", "NZXT", "H5 Flow", 1900000, { fits: "mATX,ATX" }),
+  P("monitor", "LG", "24 inch IPS 100Hz", 2400000),
+  P("monitor", "ASUS", "27 inch 2K 165Hz", 5500000),
+];

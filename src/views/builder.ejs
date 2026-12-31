@@ -1,0 +1,45 @@
+<%- include("partials/head", { title: "Xây dựng cấu hình PC" }) %>
+<h1>Xây dựng cấu hình PC</h1>
+<p class="lead">Chọn linh kiện, hệ thống kiểm tra tương thích và tính tổng tiền ngay.</p>
+<noscript><p class="bad">Hãy bật JavaScript để dùng công cụ.</p></noscript>
+<div class="layout">
+  <ul class="slots" id="slots"></ul>
+  <aside class="summary">
+    <p class="muted">Tổng chi phí</p>
+    <p class="total" id="total">0 đ</p>
+    <p class="muted" id="count"></p>
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <p class="muted" id="power"></p>
+    <div id="check" aria-live="polite"></div>
+    <button id="rate" class="btn primary wide">Đánh giá cấu hình</button>
+    <div id="result" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn" id="share">Sao chép liên kết</button>
+      <button class="btn" id="csv">Tải file Excel (CSV)</button>
+      <button class="btn" id="print">In báo giá</button>
+      <button class="btn" id="reset">Làm mới</button>
+    </div>
+    <form id="quote" novalidate>
+      <h2>Yêu cầu báo giá</h2>
+      <label>Họ tên<input name="customer" autocomplete="name" maxlength="80" required></label>
+      <label>Số điện thoại<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912345678…" required></label>
+      <button class="btn primary">Gửi yêu cầu</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </aside>
+</div>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="picker-head">
+    <h2 id="pickerTitle"></h2>
+    <button class="btn" id="close">Đóng</button>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" name="q" autocomplete="off" placeholder="Tìm tên, thông số…" aria-label="Tìm linh kiện">
+    <select id="brand" aria-label="Hãng"></select>
+    <select id="sort" aria-label="Sắp xếp"><option value="1">Giá tăng dần</option><option value="-1">Giá giảm dần</option></select>
+  </div>
+  <ul id="items"></ul>
+</dialog>
+<script type="application/json" id="data"><%- JSON.stringify({ categories, components }).replace(/</g, "\\u003c") %></script>
+<script src="/js/builder.js"></script>
+<%- include("partials/foot") %>

@@ -1,0 +1,13 @@
+<%- include("../partials/head", { title: "Linh kiện" }) %>
+<h1><%= item.id ? "Sửa linh kiện" : "Thêm linh kiện" %></h1>
+<% if (error) { %><p class="bad" role="alert"><%= error %></p><% } %>
+<form class="edit" method="post" action="/admin/components<%= item.id ? "/" + item.id : "" %>">
+  <label>Loại<select name="category"><% for (const [k, v] of Object.entries(categories)) { %><option value="<%= k %>" <%= item.category === k ? "selected" : "" %>><%= v %></option><% } %></select></label>
+  <label>Hãng<input name="brand" value="<%= item.brand || "" %>" required></label>
+  <label>Tên<input name="name" value="<%= item.name || "" %>" required></label>
+  <label>Giá (đ)<input name="price" type="number" min="1" value="<%= item.price || "" %>" required></label>
+  <% specKeys.forEach(k => { %><label><span translate="no"><%= k %></span><input name="<%= k %>" value="<%= item.specs[k] || "" %>"></label><% }) %>
+  <label class="check"><input type="checkbox" name="promo" <%= item.promo ? "checked" : "" %>>Ưu tiên (tồn kho, khuyến mãi)</label>
+  <button class="btn primary">Lưu linh kiện</button>
+</form>
+<%- include("../partials/foot") %>

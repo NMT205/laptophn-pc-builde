@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const admin = require("../controllers/admin");
+router.use(require("../middleware/auth"));
+router.get("/", admin.index);
+router.get("/components/new", admin.newForm);
+router.post("/components", admin.save);
+router.get("/components/:id/edit", admin.editForm);
+router.post("/components/:id", admin.save);
+router.post("/components/:id/delete", admin.remove);
+module.exports = router;
