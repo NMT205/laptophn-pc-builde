@@ -54,3 +54,10 @@ th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.slot,.item{flex-wrap:wrap}.info{flex-basis:calc(100% - 64px)}.buttons{margin-left:auto}.filters{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.actions,.btn,button,form,dialog{display:none!important}.layout{display:block}.summary{position:static;max-height:none;border:0}}
+.advisor{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-top:16px}
+.advisor h2{margin-top:0}
+.advisor form{grid-template-columns:minmax(0,1fr) auto}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px}
+.option h3{margin:0}.option ul{list-style:disc;padding-left:20px}
+@media(max-width:600px){.advisor form{grid-template-columns:minmax(0,1fr)}}
+@media print{.advisor{display:none}}
